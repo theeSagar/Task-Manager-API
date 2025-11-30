@@ -1,21 +1,150 @@
+# Task Manager API (Django & DRF)
+
+This is a RESTful **Task Manager API** built using **Django Rest Framework**.
+It supports user registration, login, and task management (CRUD operations) with proper authentication and authorization.
+
+---
+
+## 🚀 Features
+
+* User Registration API
+* User Login API (JWT/Session-based depending on config)
+* Create Task
+* Get Tasks (Paginated)
+* Delete Task (Permission Protected)
+* Swagger API Documentation
+* Unit Tests implemented
+
+---
+
+## 🛠 Tech Stack
+
+* Python
+* Django
+* Django REST Framework
+* PostgreSQL / SQLite
+* Swagger (drf-yasg)
+
+---
+
+## 📁 Project Structure
+
+```text
+taskmanager/
+│
+├── crudapp/
+│   ├── models.py
+│   ├── views.py
+│   ├── serializers.py
+│   ├── urls.py
+│   └── test_api.py
+│
+├── taskmanager/
+│   ├── settings.py
+│   ├── urls.py
+│   └── .env.example
+│
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 🔧 Setup Instructions
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-github-repo-url>
+cd taskmanager
+```
+
+---
+
+### 2. Create and Activate Virtual Environment
+
+```bash
+python -m venv <envname>
+
+# Windows
+taskmenv\Scripts\activate
+
+# Mac/Linux
+source taskmenv/bin/activate
+```
+
+---
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
 
 
-1. Create virtual environment:
-   python -m venv env
-   env\Scripts\activate
 
-2. Install dependencies:
-   pip install -r requirements.txt
+### 4. Run Migrations
 
-3. Run migrations:
-   python manage.py migrate
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
 
-4. Run tests:
-   python manage.py test
+---
 
-This will test:
-- User registration 
-- User login 
-- Task creation 
-- Task listing 
-- Task deletion permission 
+### 5. Run the Server
+
+```bash
+python manage.py runserver
+```
+
+Now open in browser:
+
+```text
+http://127.0.0.1:8000/
+```
+
+---
+
+##  Swagger API Documentation
+
+Once the server is running, open:
+
+```text
+http://127.0.0.1:8000/swagger/
+```
+
+This will show all available APIs and allow you to test them interactively.
+
+---
+
+##  API Endpoints
+
+| Endpoint       | Method | Description     |
+| -------------- | ------ | --------------- |
+| /user-register | POST   | Register a user |
+| /user-login    | POST   | Login a user    |
+| /tasks         | GET    | List all tasks  |
+| /tasks         | POST   | Create new task |
+| /tasks/<id>    | DELETE | Delete own task |
+
+---
+
+## Run Tests
+
+```bash
+python manage.py test
+```
+
+All test cases are located in:
+
+```
+crudapp/test_api.py
+```
+
+---
+
+
