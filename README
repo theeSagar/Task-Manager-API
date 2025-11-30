@@ -1,0 +1,21 @@
+
+
+1. Create virtual environment:
+   python -m venv env
+   env\Scripts\activate
+
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Run migrations:
+   python manage.py migrate
+
+4. Run tests:
+   python manage.py test
+
+This will test:
+- User registration 
+- User login 
+- Task creation 
+- Task listing 
+- Task deletion permission 
